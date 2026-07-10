@@ -1,0 +1,126 @@
+# Quantamental Weekly Trading System
+
+api:
+  toss:
+    base_url: "https://openapi.tossinvest.com"
+  krx:
+    base_url: "https://data-dbg.krx.co.kr/svc/apis"
+  dart:
+    base_url: "https://opendart.fss.or.kr"
+    request_delay_ms: 500
+
+universe:
+  kospi200: true
+  kosdaq150: true
+  # Fallback codes when dynamic universe is unavailable
+  default_codes:
+    - "005930"   # 삼성전자
+    - "000660"   # SK하이닉스
+    - "035420"   # NAVER
+    - "035720"   # 카카오
+    - "051910"   # LG화학
+    - "207940"   # 삼성바이오로직스
+    - "006400"   # 삼성SDI
+    - "068270"   # 셀트리온
+    - "005380"   # 현대차
+    - "012330"   # 현대모비스
+    - "105560"   # KB금융
+    - "055550"   # 신한지주
+    - "086790"   # 하나금융지주
+    - "000810"   # 삼성화재
+    - "138040"   # 메리츠금융지주
+    - "009150"   # 삼성전기
+    - "034730"   # SK
+    - "032830"   # 삼성생명
+    - "018260"   # 삼성에스디에스
+    - "028260"   # 삼성물산
+    - "005490"   # POSCO홀딩스
+    - "096770"   # SK이노베이션
+    - "010130"   # 고려아연
+    - "003550"   # LG
+    - "015760"   # 한국전력
+    - "017670"   # SK텔레콤
+    - "030200"   # KT
+    - "035250"   # 강원랜드
+    - "036570"   # 엔씨소프트
+    - "251270"   # 넷마블
+    - "005830"   # DB손해보험
+    - "000270"   # 기아
+    - "005070"   # 코스모신소재
+    - "011070"   # LG이노텍
+    - "021240"   # 코웨이
+    - "011200"   # HMM
+    - "009830"   # 한화솔루션
+    - "001450"   # 현대해상
+    - "010950"   # S-Oil
+    - "161390"   # 한국타이어앤테크놀로지
+    - "004020"   # 현대제철
+    - "267260"   # 현대일렉트릭
+    - "047810"   # 한국항공우주
+    - "003670"   # 포스코퓨처엠
+    - "383220"   # F&F
+    - "011170"   # 롯데케미칼
+    - "326030"   # SK바이오팜
+    - "302440"   # SK바이오사이언스
+    - "352820"   # 하이브
+
+signals:
+  momentum:
+    window: 60
+    top_pct: 0.20
+    min_universe_size: 20
+    near_high_threshold: -0.20  # 52-week high -20% fallback filter
+  divergence:
+    price_z_threshold: -1.5
+    foreign_z_threshold: 1.0
+    weight: 3
+    holding_days: 15
+    stop_loss_pct: -0.10
+  basis:
+    basis_z_threshold: 1.0
+    weight: 2
+    holding_days: 10
+    stop_loss_pct: -0.08
+  inverse:
+    inverse_z_threshold: 2.0
+    weight: 1
+    holding_days: 7
+    stop_loss_pct: -0.05
+  bl_view_boost: 0.01  # annual return boost per signal tier level (3x=+3%, 2x=+2%, 1x=+1%)
+  risk_scan:
+    oversold_z: -2.5
+    overbought_z: 2.5
+
+risk:
+  ols_window: 60
+  zscore_windows: [20, 60]
+  black_litterman:
+    cov_window: 60
+    default_vkospi: 15.0
+    vkospi_high_percentile: 0.80
+    vol_low_percentile: 0.30
+    cash_min: 0.20
+    cash_max: 0.40
+    risk_aversion: 2.5
+    bear_scale: 0.5
+    high_vol_scale: 0.6
+
+paths:
+  data_dir: "data"
+  log_dir: "logs"
+  reports_dir: "reports"
+
+retry:
+  max_attempts: 3
+  backoff_seconds: [10, 30, 90]
+  request_delay_ms: 100
+
+data:
+  candles_count: 80
+  quarter_start_months: [1, 4, 7, 10]
+  quarter_start_max_day: 7
+
+# Phase 6 thresholds
+action:
+  min_diff_pct: 0.005     # Minimum weight diff to trigger action
+  stop_price_ratio: 0.90   # Default stop price as fraction of entry

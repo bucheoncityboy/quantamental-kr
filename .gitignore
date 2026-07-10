@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+venv/
+
+# Environment secrets
+.env
+
+# API key files (never commit real credentials)
+*_api.json
+
+# Runtime data (raw + processed + history)
+data/raw/
+data/cleansed/
+data/candidates/
+data/final/
+data/output/
+data/history/
+data/portfolio_state.json
+data/blacklist.csv
+
+# Logs
+logs/
+
+# Reports (generated)
+reports/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test
+.pytest_cache/
+
+# GJC workflow (keep plans/specs)
+.gjc/
